@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shubhankar Chavan - IT Security Analyst Application | Thermax Limited</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --thermax-red: #E31E24;
+            --thermax-dark: #1a1a1a;
+            --thermax-black: #000000;
+            --accent-gold: #FFD700;
+            --bg-light: #f8f8f8;
+            --text-dark: #2a2a2a;
+            --border-light: #e0e0e0;
+            --white: #ffffff;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.1);
+            --shadow-md: 0 8px 24px rgba(227, 30, 36, 0.15);
+            --shadow-lg: 0 16px 48px rgba(227, 30, 36, 0.2);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #f8f8f8 0%, #ffffff 100%);
+            min-height: 100vh;
+        }
+
+        /* Header with Logo */
+        .header {
+            background: linear-gradient(135deg, var(--thermax-dark) 0%, var(--thermax-black) 100%);
+            color: var(--white);
+            padding: 2rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(227, 30, 36, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-container {
+            flex-shrink: 0;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: var(--thermax-red);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 32px;
+            color: var(--white);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            animation: logoGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes logoGlow {
+            0%, 100% {
+                box-shadow: var(--shadow-lg);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(227, 30, 36, 0.6), var(--shadow-lg);
+            }
+        }
+
+        .header-text h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .header-text p {
+            font-size: 0.95rem;
+            color: #ddd;
+            margin: 0.2rem 0;
+        }
+
+        .header-accent {
+            color: var(--thermax-red);
+            font-weight: 600;
+        }
+
+        /* Navigation Meta */
+        .meta-info {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+            font-size: 0.85rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .meta-item strong {
+            color: var(--thermax-red);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--thermax-red) 0%, #c41820 100%);
+            color: var(--white);
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(
+                    45deg,
+                    transparent,
+                    transparent 10px,
+                    rgba(255, 255, 255, 0.02) 10px,
+                    rgba(255, 255, 255, 0.02) 20px
+                );
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--white);
+            color: var(--thermax-red);
+            padding: 0.9rem 2rem;
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-top: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border: 2px solid var(--white);
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 900px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--thermax-red);
+        }
+
+        .section-header h3 {
+            font-size: 1.8rem;
+            color: var(--thermax-dark);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .section-icon {
+            width: 10px;
+            height: 10px;
+            background: var(--thermax-red);
+            border-radius: 50%;
+        }
+
+        /* Letter Content */
+        .letter-content {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-md);
+            line-height: 1.8;
+            border-left: 5px solid var(--thermax-red);
+        }
+
+        .salutation {
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--thermax-red);
+        }
+
+        .letter-content p {
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            text-align: justify;
+        }
+
+        .letter-content strong {
+            color: var(--thermax-red);
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 0;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, var(--white) 0%, #fafafa 100%);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 2px solid var(--border-light);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--thermax-red), transparent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .skill-card:hover {
+            border-color: var(--thermax-red);
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .skill-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .skill-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--thermax-red), #c41820);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .skill-card h4 {
+            font-size: 1.1rem;
+            color: var(--thermax-dark);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .skill-card p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Commitment Section */
+        .commitment-box {
+            background: linear-gradient(135deg, var(--thermax-dark) 0%, var(--thermax-black) 100%);
+            color: var(--white);
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .commitment-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(227, 30, 36, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .commitment-box h4 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+            font-weight: 700;
+        }
+
+        .commitment-box p {
+            font-size: 1.05rem;
+            color: #ddd;
+            position: relative;
+            z-index: 1;
+            line-height: 1.8;
+        }
+
+        .commitment-accent {
+            color: var(--thermax-red);
+            font-weight: 700;
+        }
+
+        /* Contact Links */
+        .contact-section {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-md);
+            border-top: 5px solid var(--thermax-red);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            background: #f9f9f9;
+        }
+
+        .contact-item:hover {
+            background: var(--bg-light);
+            transform: translateX(5px);
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--thermax-red), #c41820);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-info a {
+            color: var(--thermax-red);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            word-break: break-all;
+        }
+
+        .contact-info a:hover {
+            color: var(--thermax-dark);
+            text-decoration: underline;
+        }
+
+        .contact-label {
+            font-size: 0.8rem;
+            color: #999;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Closing Statement */
+        .closing-statement {
+            background: linear-gradient(135deg, var(--thermax-red) 0%, #c41820 100%);
+            color: var(--white);
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 3rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .closing-statement::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .closing-text {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            position: relative;
+            z-index: 1;
+            line-height: 1.6;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .closing-text .company-name {
+            display: inline-block;
+            color: var(--accent-gold);
+            font-weight: 800;
+        }
+
+        .closing-text .domain {
+            display: inline-block;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--thermax-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            font-size: 0.9rem;
+        }
+
+        .footer p {
+            margin: 0.5rem 0;
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--thermax-red), transparent);
+            margin: 3rem 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .header-text h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .letter-content {
+                padding: 1.5rem;
+            }
+
+            .letter-content p {
+                text-align: left;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .closing-text {
+                font-size: 1.3rem;
+            }
+
+            .section-header h3 {
+                font-size: 1.4rem;
+            }
+
+            .meta-info {
+                gap: 1rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo-container {
+                margin-bottom: 1rem;
+            }
+
+            .logo {
+                width: 60px;
+                height: 60px;
+                font-size: 24px;
+            }
+
+            .header-text h1 {
+                font-size: 1.2rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+                margin: 2rem auto;
+            }
+
+            .hero {
+                padding: 2.5rem 1rem;
+            }
+
+            .hero h2 {
+                font-size: 1.4rem;
+            }
+
+            .closing-text {
+                font-size: 1rem;
+            }
+        }
+
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-3 {
+            margin-top: 3rem;
+        }
+
+        .highlight-red {
+            color: var(--thermax-red);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Logo -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-container">
+                <div class="logo">T</div>
+            </div>
+            <div class="header-text">
+                <h1>THERMAX LIMITED</h1>
+                <p>Sustainable Solutions in Energy & Environment</p>
+                <div class="meta-info">
+                    <div class="meta-item">
+                        <strong>Role:</strong> IT Security Analyst / Compliance Officer
+                    </div>
+                    <div class="meta-item">
+                        <strong>Location:</strong> Pune, India
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Building Fortified Security Infrastructure</h2>
+            <p>An application from a dedicated IT security professional committed to safeguarding critical industrial systems and ensuring regulatory compliance</p>
+            <a href="mailto:careers@thermaxindia.com" class="cta-button">Get In Touch</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Applicant Introduction -->
+        <section>
+            <div class="letter-content">
+                <p class="salutation">Dear Hiring Team,</p>
+
+                <p>I am <span class="highlight-red">Shubhankar Chavan</span>, a security-focused IT professional from <span class="highlight-red">MIT-ADT University</span>, writing to express my strong interest in the <span class="highlight-red">IT Security Analyst / Compliance Officer</span> position at Thermax Limited. With your organization's pioneering approach to energy and environmental solutions, I am excited about the opportunity to contribute my expertise in IT infrastructure security, risk management, and regulatory compliance to protect your critical operational systems.</p>
+
+                <p>Thermax's commitment to sustainable solutions in energy and environment resonates deeply with me. Your legacy of engineering excellence and industrial leadership demands the highest standards of cybersecurity infrastructure. I am eager to be part of a team that secures the backbone of industrial innovation while maintaining uncompromising compliance with international standards.</p>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Why Thermax Section -->
+        <section>
+            <div class="section-header">
+                <div class="section-icon"></div>
+                <h3>Why Thermax?</h3>
+            </div>
+            <div class="letter-content">
+                <p>Thermax's position as a leader in industrial solutions—spanning heating, cooling, water management, and power generation—operates in the most security-sensitive domains. Your customers in pharmaceuticals, refineries, power generation, and petrochemicals face sophisticated cyber threats. I am drawn to Thermax because:</p>
+                <ul style="margin-left: 1.5rem; line-height: 1.8; margin-bottom: 1.5rem;">
+                    <li><strong>Industrial Cybersecurity Relevance:</strong> Your industrial product portfolio demands expertise in securing OT/IT convergence, a critical frontier in modern security.</li>
+                    <li><strong>Regulatory Excellence:</strong> Supporting Thermax's ISO 27001 certification and compliance with global standards aligns perfectly with my passion for robust security frameworks.</li>
+                    <li><strong>Risk Management Impact:</strong> Protecting Thermax's operational technology infrastructure and customer data directly impacts critical industries and vulnerable populations.</li>
+                    <li><strong>Growth Trajectory:</strong> Thermax's expansion into renewable energy and waste-to-energy solutions presents evolving security challenges I'm prepared to address.</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Core Competencies -->
+        <section>
+            <div class="section-header">
+                <div class="section-icon"></div>
+                <h3>My Core Competencies</h3>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">🛡️</div>
+                    <h4>IT Infrastructure Security</h4>
+                    <p>Designing and implementing robust security architectures for complex industrial environments, network segmentation, and defensive strategies.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">📋</div>
+                    <h4>ISO 27001 Compliance</h4>
+                    <p>Deep expertise in information security management systems, audit readiness, policy implementation, and maintaining certification standards across organizations.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">⚠️</div>
+                    <h4>Risk Management</h4>
+                    <p>Comprehensive risk assessment, vulnerability analysis, threat modeling, and creating actionable mitigation strategies tailored to industrial operations.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🏭</div>
+                    <h4>Industrial Cybersecurity</h4>
+                    <p>Specialized knowledge of OT/IT security, SCADA systems, control system hardening, and protecting critical industrial infrastructure from advanced threats.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🔍</div>
+                    <h4>Incident Response</h4>
+                    <p>Rapid threat detection, investigation protocols, forensic analysis, and coordinated response planning to minimize security incidents' business impact.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">📊</div>
+                    <h4>Security Analytics</h4>
+                    <p>Data-driven security insights, SIEM integration, threat intelligence analysis, and metrics-based security posture evaluation.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Commitment -->
+        <section>
+            <div class="commitment-box">
+                <h4>My Commitment to Thermax</h4>
+                <p>I am committed to <span class="commitment-accent">proactively safeguarding Thermax's digital and operational assets</span>, ensuring your organization remains resilient against emerging cybersecurity threats while maintaining the highest compliance standards. I bring technical expertise combined with a collaborative mindset to strengthen your security posture and support your mission of delivering sustainable industrial solutions to the world.</p>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Contact Information -->
+        <section>
+            <div class="section-header">
+                <div class="section-icon"></div>
+                <h3>Connect With Me</h3>
+            </div>
+            <div class="contact-section">
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-info">
+                            <div class="contact-label">Email</div>
+                            <a href="mailto:shubhankarchavan01@gmail.com">shubhankarchavan01@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <div class="contact-info">
+                            <div class="contact-label">Phone</div>
+                            <a href="tel:+919657526862">+91-9657526862</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">💼</div>
+                        <div class="contact-info">
+                            <div class="contact-label">LinkedIn</div>
+                            <a href="https://www.linkedin.com/in/shubhankarchavan/" target="_blank">shubhankarchavan</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">💻</div>
+                        <div class="contact-info">
+                            <div class="contact-label">GitHub</div>
+                            <a href="https://github.com/shubhankargithub" target="_blank">shubhankargithub</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">🔗</div>
+                        <div class="contact-info">
+                            <div class="contact-label">Portfolio</div>
+                            <a href="https://shubhankargithub.github.io/SHUBHANKAR/" target="_blank">View My Work</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">🌐</div>
+                        <div class="contact-info">
+                            <div class="contact-label">Google Profile</div>
+                            <a href="http://g.co/kgs/Z9ug8w" target="_blank">View Profile</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2rem; padding-top: 2rem; border-top: 2px solid var(--border-light); text-align: center;">
+                    <p style="color: var(--text-dark); font-size: 0.95rem; margin-bottom: 0.5rem;">
+                        <strong>Official HR Email:</strong> <a href="mailto:careers@thermaxindia.com" style="color: var(--thermax-red); text-decoration: none; font-weight: 600;">careers@thermaxindia.com</a>
+                    </p>
+                    <p style="color: #999; font-size: 0.85rem;">
+                        <a href="https://in.linkedin.com/jobs/thermax-pune-jobs" target="_blank" style="color: var(--thermax-red); text-decoration: none;">View Thermax Job Opportunities</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Closing Statement -->
+        <section class="closing-statement">
+            <p class="closing-text">
+                Wishing <span class="company-name">Thermax Limited</span> <span class="domain">continued success and leadership in sustainable energy and environmental solutions.</span>
+            </p>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p><strong>Shubhankar Chavan</strong> | MIT-ADT University</p>
+        <p>This application expresses genuine interest and dedication to contributing to Thermax's mission of industrial excellence and security.</p>
+        <p style="margin-top: 1.5rem; color: #999;">© 2025. Professional Application Document.</p>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Add subtle animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
